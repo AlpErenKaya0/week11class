@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>External API Data - Week11 Class</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .page-title {
+            color: #667eea;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+        .api-container {
+            padding: 30px 0;
+        }
+        .user-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+            border-left: 4px solid #667eea;
+        }
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        .user-login {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .user-id {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .user-links {
+            margin-top: 15px;
+        }
+        .user-links a {
+            display: inline-block;
+            margin-right: 10px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 5px 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        .user-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">Week11 Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/auth/logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container api-container">
+        <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+
+        <h1 class="page-title">GitHub Users API Data</h1>
+        <p class="text-muted">Fetched from GitHub API - External API Integration Test</p>
+
+        <div class="row">
+            <div th:if="${githubUsers.isEmpty()}" class="col-12">
+                <div class="alert alert-info">
+                    <strong>No data available.</strong> Could not fetch data from the external API.
+                </div>
+            </div>
+            <div th:each="user : ${githubUsers}" class="col-md-6 col-lg-4">
+                <div class="user-card">
+                    <img th:src="${user.avatar_url}" alt="Avatar" class="user-avatar">
+                    <div class="user-login" th:text="${user.login}"></div>
+                    <div class="user-id">ID: <span th:text="${user.id}"></span></div>
+                    <div class="user-links">
+                        <a th:href="${user.url}" target="_blank">Profile</a>
+                        <a th:href="${user.repos_url}" target="_blank">Repositories</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

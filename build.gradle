@@ -1,0 +1,71 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.6'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// Spring Boot Web & Data
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.springframework.boot:spring-boot-starter-restclient'
+	
+	// Database
+	runtimeOnly 'org.postgresql:postgresql'
+	
+	// Lombok
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	
+	// Bootstrap CSS Framework
+	implementation 'org.webjars:bootstrap:5.3.0'
+	
+	// Testing - Unit & Integration Tests
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	
+	// BDD Testing with Cucumber
+	testImplementation 'io.cucumber:cucumber-java:7.14.0'
+	testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.14.0'
+	testImplementation 'io.cucumber:cucumber-spring:7.14.0'
+	testImplementation 'org.junit.platform:junit-platform-suite:1.10.0'
+	
+	// Selenium for UI Testing
+	testImplementation 'org.seleniumhq.selenium:selenium-java:4.15.0'
+	testImplementation 'org.seleniumhq.selenium:selenium-chrome-driver:4.15.0'
+	
+	// REST Assured for HTTP Testing
+	testImplementation 'io.rest-assured:rest-assured:5.4.0'
+	
+	// TestContainers for Database Testing
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:testcontainers:1.19.3'
+	testImplementation 'org.testcontainers:junit-jupiter:1.19.3'
+	testImplementation 'org.testcontainers:postgresql:1.19.3'
+	
+	// Lombok for Tests
+	testCompileOnly 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+	
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	
+		implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
